@@ -8,7 +8,7 @@ const supabaseClient = createClient(
 // At the top of script.js shows error
 console.log("script.js loaded", location.pathname);
 
-
+// User authentication handling - show signed-in user and log out
 const homeAccountName = document.getElementById("homeAccountName");
 const logoutButton = document.getElementById("logoutButton");
 const authMessage = document.getElementById("authMessage");
