@@ -8,6 +8,58 @@ const supabaseClient = createClient(
 // At the top of script.js shows error
 console.log("script.js loaded", location.pathname);
 
+
+const homeAccountName = document.getElementById("homeAccountName");
+const logoutButton = document.getElementById("logoutButton");
+const authMessage = document.getElementById("authMessage");
+
+function showHomeAccount(user) {
+  if (!homeAccountName || !logoutButton) return;
+
+  if (user) {
+    const name = user.user_metadata?.name?.trim() || user.email || "Account";
+    homeAccountName.textContent = `Hello, ${name}`;
+    logoutButton.hidden = false;
+  } else {
+    homeAccountName.textContent = "";
+    logoutButton.hidden = true;
+  }
+}
+
+if (homeAccountName && logoutButton) {
+  const { data: { subscription } } =
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
+      showHomeAccount(session?.user ?? null);
+    });
+
+  supabaseClient.auth.getUser().then(({ data, error }) => {
+    if (error) {
+      console.error("Could not load signed-in user:", error);
+      return;
+    }
+    showHomeAccount(data.user);
+  });
+
+  logoutButton.addEventListener("click", async () => {
+    logoutButton.disabled = true;
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+      console.error("Sign-out failed:", error);
+      if (authMessage) authMessage.textContent = "Could not log out. Please try again.";
+      logoutButton.disabled = false;
+      return;
+    }
+
+    window.location.href = "login_register.html";
+  });
+}
+
+
+
+// User authentication handling/login and registration forms
+
 const registerForm = document.getElementById("registerForm");
 
 if (registerForm) {
