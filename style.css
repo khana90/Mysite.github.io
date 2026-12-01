@@ -74,16 +74,30 @@ table th {
     width: 50%;
 }
 /* login page */
-.gradient-custom-2 {
+/* .gradient-custom-2 { */
 
   
     /* Chrome 10-25, Safari 5.1-6 */
-    background: -webkit-linear-gradient(to right, rgba(102,126,234,0.5), rgba(118,75,162,0.5));
+    /* background: -webkit-linear-gradient(to right, rgba(102,126,234,0.5), rgba(118,75,162,0.5)); */
   
     /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
-    background: linear-gradient(to right, rgba(102,126,234,0.5), rgba(118,75,162,0.5))
-  }
+    /* background: linear-gradient(to right, rgba(102,126,234,0.5), rgba(118,75,162,0.5)) */
+  /* } */
 
-  /* selection table  */
+  /* nav bar  */
+.navbar {
+    background-color: #faf8f9;
+    box-shadow: 0 2px 4px rgba(182, 38, 193, 0.1);
+}
+.custom-navbar .navbar-nav .nav-link,
+.custom-navbar .navbar-text,
+.custom-navbar .navbar-brand {
+  color: hsla(225, 87%, 39%, 0.733);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-weight: 600;
+}
 
-  
+.custom-navbar .navbar-nav .nav-link:hover,
+.custom-navbar .navbar-nav .nav-link:focus {
+  color: hsl(343, 91%, 40%);
+}

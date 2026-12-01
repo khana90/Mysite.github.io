@@ -14,13 +14,13 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <script type="module" src="./script.js"></script>
 
-  <style>
+  <!-- <style>
   .feature-icon {
     width: 5rem;
     height: 4rem;
     border-radius: .75rem;
     }
-  </style>
+  </style> -->
   
 </head>
 
@@ -28,36 +28,55 @@
 
   <!-- new register form -->
   <!-- Navbar  -->
-<nav class="navbar navbar-expand-lg" style="background-color: rgba(216, 74, 192, 0.849);">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="#"><img src="img/w-t-logo-v4.png" width="5%" height="5%">   Wise-Tech </a>
-   
-    <!-- <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button> -->
-    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-      <div class="navbar-nav">
-        <a class="nav-link active" aria-current="page" href="./login_register.html">Register</a>
-        <a class="nav-link" href="./contact.html">Conact Us</a>
-       
-         <a class="nav-link" href="basket.html">
-             <i class="bi bi-basket3" aria-hidden="true"></i>
-            Basket <span id="basketCount" class="badge text-bg-primary">0</span>
-        </a>
-<div class="d-flex align-items-center gap-2 ms-lg-auto">
-  <span id="homeAccountName" class="navbar-text"></span>
-  <button id="logoutButton" type="button"
-          class="btn btn-outline-light" hidden>
-    <i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i>
-    Log out
-  </button>
 
-  <span id="authMessage" class="visually-hidden" role="status"></span>
-</div>
+<nav class="navbar navbar-expand-lg custom-navbar "
+     style="background-color: rgba(94, 173, 197, 0.849);">
+  <div class="container-fluid">
+
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+      <img src="img/w-t-logo-v4.png" alt="Wise-Tech" height="36">
+      <span>Wise-Tech</span>
+    </a>
+
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar" aria-expanded="false"
+            aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-center" id="mainNavbar">
+      <div class="navbar-nav align-items-center gap-lg-3 text-center">
+       <a class="nav-link text-white fw-semibold tex"
+   href="index.html">Home</a>
+        <a class="nav-link" href="login_register.html">Register / Log in</a>
+
+        <a class="nav-link" href="basket.html">
+          <i class="bi bi-basket3" aria-hidden="true"></i>
+          Basket <span id="basketCount" class="badge text-bg-primary">0</span>
+        </a>
+
+        <div class="d-flex align-items-center justify-content-center gap-2 py-2">
+          <i class="bi bi-person-circle" aria-hidden="true"></i>
+          <span id="homeAccountName" class="navbar-text"></span>
+
+          <button id="logoutButton" type="button"
+                  class="btn btn-outline-light btn-sm" hidden>
+            <i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i>
+            Log out
+          </button>
+
+          <span id="authMessage" class="visually-hidden" role="status"></span>
+        </div>
       </div>
     </div>
+
   </div>
 </nav>
+
+
+
+
 
           <!-- <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -189,7 +208,7 @@
       <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">Home</a></li>
       <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">Features</a></li>
       <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">Pricing</a></li>
-      <li class="nav-item"><a href="#" class="nav-link px-2 text-body-secondary">FAQs</a></li>
+      <li class="nav-item"><a href="./contact.html" class="nav-link px-2 text-body-secondary">Contact Us</a></li>
       <li class="nav-item"><a href="./about.html" class="nav-link px-2 text-body-secondary">About</a></li>
     </ul>
 
