@@ -47,14 +47,20 @@
 
     <div class="collapse navbar-collapse justify-content-center" id="mainNavbar">
       <div class="navbar-nav align-items-center gap-lg-3 text-center">
-       <a class="nav-link text-white fw-semibold tex"
-   href="index.html">Home</a>
+       <!-- <a class="nav-link text-white fw-semibold tex"
+   href="index.html">Home</a> -->
         <a class="nav-link" href="login_register.html">Register / Log in</a>
 
-        <a class="nav-link" href="basket.html">
+      <a class="nav-link" href="basket.html">
+        <span class="position-relative d-inline-block">
           <i class="bi bi-basket3" aria-hidden="true"></i>
-          Basket <span id="basketCount" class="badge text-bg-primary">0</span>
-        </a>
+          <span id="basketCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger">
+            0
+            <span class="visually-hidden">items in basket</span>
+          </span>
+        </span>
+        Basket
+      </a>
 
         <div class="d-flex align-items-center justify-content-center gap-2 py-2">
           <i class="bi bi-person-circle" aria-hidden="true"></i>

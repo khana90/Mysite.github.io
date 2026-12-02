@@ -8,6 +8,97 @@ const supabaseClient = createClient(
 // At the top of script.js shows error
 console.log("script.js loaded", location.pathname);
 
+// Forgot password handling
+const forgotPasswordButton = document.getElementById("forgotPasswordButton");
+
+if (forgotPasswordButton) {
+  const emailInput = document.getElementById("loginEmail");
+  const message = document.getElementById("forgotPasswordMessage");
+
+  forgotPasswordButton.addEventListener("click", async () => {
+    const email = emailInput.value.trim();
+
+    if (!email) {
+      message.textContent = "Enter your email address first.";
+      emailInput.focus();
+      return;
+    }
+
+    forgotPasswordButton.disabled = true;
+    message.textContent = "Sending reset link…";
+
+    try {
+      const redirectTo = new URL("./reset-password.html", window.location.href).href;
+
+      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo
+      });
+
+      if (error) throw error;
+
+      message.textContent =
+        "Password-reset link has been sent to your email.";
+    } catch (error) {
+      console.error("Password-reset request failed:", error);
+      message.textContent = "Could not send the reset email. Please try again later.";
+    } finally {
+      forgotPasswordButton.disabled = false;
+    }
+  });
+}
+// Reset password handling
+const resetPasswordForm = document.getElementById("resetPasswordForm");
+
+if (resetPasswordForm) {
+  const resetMessage = document.getElementById("resetMessage");
+  const resetButton = document.getElementById("resetPasswordButton");
+  let recoverySessionReady = false;
+
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY" && session) {
+      recoverySessionReady = true;
+      resetPasswordForm.hidden = false;
+      resetMessage.textContent = "Enter and confirm your new password.";
+    }
+  });
+
+  resetPasswordForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (!recoverySessionReady) {
+      resetMessage.textContent =
+        "Open this page using the password-reset link from your email.";
+      return;
+    }
+
+    const password = document.getElementById("newPassword").value;
+    const confirmation = document.getElementById("confirmPassword").value;
+
+    if (password !== confirmation) {
+      resetMessage.textContent = "The passwords do not match.";
+      return;
+    }
+
+    resetButton.disabled = true;
+    resetMessage.textContent = "Updating password…";
+
+    try {
+      const { error } = await supabaseClient.auth.updateUser({ password });
+
+      if (error) throw error;
+
+      resetMessage.textContent =
+        "Password updated. You can now sign in with your new password.";
+      resetPasswordForm.reset();
+    } catch (error) {
+      console.error("Password update failed:", error);
+      resetMessage.textContent =
+        "Could not update the password. Request a fresh reset link and try again.";
+    } finally {
+      resetButton.disabled = false;
+    }
+  });
+}
 // User authentication handling - show signed-in user and log out
 const homeAccountName = document.getElementById("homeAccountName");
 const logoutButton = document.getElementById("logoutButton");

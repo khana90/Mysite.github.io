@@ -19,7 +19,53 @@
 <body>
   <!-- Navbar -->
 
- <nav class="navbar navbar-expand-lg" style="background-color: blueviolet;">
+  <nav class="navbar navbar-expand-lg custom-navbar "
+     style="background-color: rgba(197, 175, 94, 0.849);">
+  <div class="container-fluid">
+
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+      <img src="img/w-t-logo-v4.png" alt="Wise-Tech" height="36">
+      <span>Wise-Tech</span>
+    </a>
+
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar" aria-expanded="false"
+            aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-center" id="mainNavbar">
+      <div class="navbar-nav align-items-center gap-lg-3 text-center">
+       <a class="nav-link text-white fw-semibold tex"
+   href="index.html">Home</a>
+        <!-- <a class="nav-link" href="login_register.html">Register / Log in</a> -->
+
+        <!-- <a class="nav-link" href="basket.html">
+          <i class="bi bi-basket3" aria-hidden="true"></i>
+          Basket <span id="basketCount" class="badge text-bg-primary">0</span>
+        </a> -->
+<a class="nav-link" href="basket.html">
+  <span class="position-relative d-inline-block">
+    <i class="bi bi-basket3" aria-hidden="true"></i>
+    <span id="basketCount"
+          class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger">
+      0
+      <span class="visually-hidden">items in basket</span>
+    </span>
+  </span>
+  Basket
+</a>
+
+          <span id="authMessage" class="visually-hidden" role="status"></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+ <!-- <nav class="navbar navbar-expand-lg" style="background-color: blueviolet;">
   <div class="container-fluid">
     <a class="navbar-brand" href="#"><img src="img/w-t-logo-v4.png" width="5%" height="5%">   Wise-Tech </a>
    
@@ -38,7 +84,7 @@
       </div>
     </div>
   </div>
-</nav>
+</nav> -->
   <!-- End Navbar -->
 
    <div class="container-fluid mt-3 mb-2">
