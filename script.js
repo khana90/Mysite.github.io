@@ -8,6 +8,166 @@ const supabaseClient = createClient(
 // At the top of script.js shows error
 console.log("script.js loaded", location.pathname);
 
+// Business-card quote form handling
+const businessCardForm = document.getElementById("businessCardForm");
+
+if (businessCardForm) {
+  const cardMessage = document.getElementById("cardMessage");
+  const cardSubmitButton = document.getElementById("cardSubmitButton");
+  const cardBasketLink = document.getElementById("cardBasketLink");
+  const money = new Intl.NumberFormat("en-GB", {
+    style: "currency",
+    currency: "GBP"
+  });
+
+  const basePrices = new Map();
+  const optionPrices = new Map();
+  let signedInUser = null;
+
+  const optionFields = {
+    printed_sides: "cardSides",
+    paper_stock: "cardStock",
+    lamination: "cardLamination",
+    finishing: "cardFinishing",
+    design_service: "cardDesign"
+  };
+
+  function updateCardSummary() {
+    const quantity = Number(document.getElementById("cardQuantity").value);
+    const selected = {};
+
+    for (const [group, id] of Object.entries(optionFields)) {
+      const field = document.getElementById(id);
+      selected[group] = field.value;
+      document.getElementById(
+        `cardSummary${{
+          printed_sides: "Sides",
+          paper_stock: "Stock",
+          lamination: "Lamination",
+          finishing: "Finishing",
+          design_service: "Design"
+        }[group]}`
+      ).textContent = field.selectedOptions[0].textContent;
+    }
+
+    document.getElementById("cardSummaryEmail").textContent =
+      signedInUser?.email ?? "Sign in required";
+    document.getElementById("cardSummaryQuantity").textContent =
+      quantity ? String(quantity) : "—";
+
+    const base = basePrices.get(quantity);
+    if (base === undefined) {
+      document.getElementById("cardBasePrice").textContent = "—";
+      document.getElementById("cardOptionPrice").textContent = "—";
+      document.getElementById("cardTotal").textContent = "—";
+      return null;
+    }
+
+    let adjustment = 0;
+    for (const [group, value] of Object.entries(selected)) {
+      const amount = optionPrices.get(`${group}:${value}`);
+      if (amount === undefined) return null;
+      adjustment += amount;
+    }
+
+    document.getElementById("cardBasePrice").textContent = money.format(base);
+    document.getElementById("cardOptionPrice").textContent = money.format(adjustment);
+    document.getElementById("cardTotal").textContent = money.format(base + adjustment);
+
+    return { quantity, selected, base, adjustment };
+  }
+
+  businessCardForm.addEventListener("input", updateCardSummary);
+  businessCardForm.addEventListener("change", updateCardSummary);
+
+  businessCardForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const pricing = updateCardSummary();
+    if (!pricing || !signedInUser) {
+      cardMessage.textContent = signedInUser
+        ? "Could not calculate this selection. Check that prices are configured."
+        : "Please sign in before adding a quote to your basket.";
+      return;
+    }
+
+    cardSubmitButton.disabled = true;
+    cardMessage.textContent = "Adding quote to your basket…";
+
+    try {
+      const { error } = await supabaseClient
+        .from("quote_requests")
+        .insert({
+          id: crypto.randomUUID(),
+          user_id: signedInUser.id,
+          email: signedInUser.email,
+          quantity: pricing.quantity,
+          product_type: "business_card",
+          specifications: pricing.selected
+        });
+
+      if (error) throw error;
+
+      cardMessage.textContent = "Business-card quote added to your basket.";
+      cardBasketLink.classList.remove("d-none");
+    } catch (error) {
+      console.error("Could not save business-card quote:", error);
+      cardMessage.textContent = `Could not save quote: ${error.message}`;
+    } finally {
+      cardSubmitButton.disabled = false;
+    }
+  });
+
+  async function loadBusinessCardData() {
+    cardSubmitButton.disabled = true;
+
+    try {
+      const { data: { user }, error: authError } =
+        await supabaseClient.auth.getUser();
+      if (authError) throw authError;
+
+      signedInUser = user;
+
+      const [pricesResult, optionsResult] = await Promise.all([
+        supabaseClient
+          .from("business_card_prices")
+          .select("quantity, base_price"),
+        supabaseClient
+          .from("business_card_option_prices")
+          .select("option_group, option_value, adjustment")
+      ]);
+
+      if (pricesResult.error) throw pricesResult.error;
+      if (optionsResult.error) throw optionsResult.error;
+
+      for (const row of pricesResult.data) {
+        basePrices.set(Number(row.quantity), Number(row.base_price));
+      }
+
+      for (const row of optionsResult.data) {
+        optionPrices.set(
+          `${row.option_group}:${row.option_value}`,
+          Number(row.adjustment)
+        );
+      }
+
+      cardMessage.textContent = user
+        ? "Prices loaded."
+        : "Please sign in or register before adding a quote.";
+
+      updateCardSummary();
+      cardSubmitButton.disabled = !user;
+    } catch (error) {
+      console.error("Could not load business-card prices/account:", error);
+      cardMessage.textContent = "Could not load prices. Please refresh and try again.";
+    }
+  }
+
+  loadBusinessCardData();
+}
+
+
+
 // Forgot password handling
 const forgotPasswordButton = document.getElementById("forgotPasswordButton");
 

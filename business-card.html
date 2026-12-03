@@ -87,11 +87,116 @@ tactile feel. Whether you’re connecting at events or meeting new clients, your
 <img src="./img/bs-card-v1.jpeg" alt="flying-image" class="flying-image" width="300" height="200">
     </div>
 
-  <div class="container mt-3">
-    <h4 class="mb-4">Get a Quote</h4>
-    <form  style="max-width: 300px;" >
+ <h4 class="text-center text-primary">Get a Quote</h4>
 
-      <div class="mb-2">
+    <div id="cardMessage" class="mb-3" role="status" aria-live="polite">
+    Loading prices…
+  </div>
+
+
+    
+<div class="container mb-3 ">
+  <div class="row g-5 align-items-start">
+
+    <div class="col-10 col-lg-3">
+      <form id="businessCardForm">
+        <div class="mb-3">
+          <label for="cardQuantity" class="form-label">Quantity</label>
+          <select id="cardQuantity" class="form-select" required>
+            <option value="" selected disabled>Select quantity</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+            <option value="250">250</option>
+            <option value="500">500</option>
+            <option value="1000">1000</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="cardSides" class="form-label">Printed sides</label>
+          <select id="cardSides" class="form-select" required>
+            <option value="single_sided">Single sided</option>
+            <option value="double_sided">Double sided</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="cardStock" class="form-label">Paper stock</label>
+          <select id="cardStock" class="form-select" required>
+            <option value="350gsm_silk">350gsm Silk</option>
+            <option value="450gsm_silk" selected>450gsm Silk</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="cardLamination" class="form-label">Lamination</label>
+          <select id="cardLamination" class="form-select" required>
+            <option value="none">No lamination</option>
+            <option value="matt" selected>Matt</option>
+            <option value="gloss">Gloss</option>
+            <option value="soft_touch">Soft touch</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="cardFinishing" class="form-label">Additional finishing</label>
+          <select id="cardFinishing" class="form-select" required>
+            <option value="none">None</option>
+            <option value="rounded_corners">Rounded corners</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="cardDesign" class="form-label">Design service</label>
+          <select id="cardDesign" class="form-select" required>
+            <option value="own_design">I have my own design</option>
+            <option value="design_service">I need business-card design</option>
+          </select>
+        </div>
+
+        <button id="cardSubmitButton" type="submit" class="btn btn-primary" disabled>
+          Add quote to basket
+        </button>
+        <a id="cardBasketLink" href="basket.html" class="btn btn-outline-secondary d-none">
+          View basket
+        </a>
+      </form>
+    </div>
+
+    <aside class="col-11 col-lg-7" aria-live="polite">
+      <div class="card mt-4">
+        <div class="card-body">
+          <h2 class="h4">Your selections</h2>
+          <table class="table table-lg">
+            <tbody>
+              <tr><th>Email</th><td id="cardSummaryEmail">—</td></tr>
+              <tr><th>Quantity</th><td id="cardSummaryQuantity">—</td></tr>
+              <tr><th>Printed sides</th><td id="cardSummarySides">—</td></tr>
+              <tr><th>Paper stock</th><td id="cardSummaryStock">—</td></tr>
+              <tr><th>Lamination</th><td id="cardSummaryLamination">—</td></tr>
+              <tr><th>Finishing</th><td id="cardSummaryFinishing">—</td></tr>
+              <tr><th>Design</th><td id="cardSummaryDesign">—</td></tr>
+              <tr><th>Base price</th><td id="cardBasePrice">—</td></tr>
+              <tr><th>Options adjustment</th><td id="cardOptionPrice">—</td></tr>
+              <tr><th>Delivery</th><td>Free</td></tr>
+              <tr class="fw-bold"><th>Total (no VAT added)</th><td id="cardTotal">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </aside>
+
+    
+
+  </div>
+</main>
+
+<script type="module" src="./script.js"></script>
+
+
+
+
+      <!-- <div class="mb-2">
         <label for="service" class="form-label">Quantity </label>
         <select class="form-select" id="service">
           <option selected>Select An Option</option>
@@ -140,20 +245,8 @@ tactile feel. Whether you’re connecting at events or meeting new clients, your
           
          
         </select>
-      </div>
+      </div> -->
 
-
-      <div class="mb-2">
-        <label for="email" class="form-label">Email address</label>
-        <input type="email" class="form-control" id="email" placeholder=" Enter your email">
-      </div>
-      <div class="mb-3">
-        <label for="details" class="form-label">Project Details</label>
-        <textarea class="form-control" id="details" rows="4" placeholder="Describe your project"></textarea> 
-      </div>
-      <button type="submit" class="btn btn-primary">Submit</button> 
-    </form>
-  </div>
 
 
 
